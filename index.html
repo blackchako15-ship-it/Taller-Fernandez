@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="author" content="Steve Isaac Araya Lobo">
+        <meta name="owner" content="Muflas Fernandez">
+        <meta name="description" content="Especialistas en reparación, instalación y mantenimiento de muflas y sistemas de escape en Muflas Fernandez. Calidad y garantía para tu auto."> 
+        <meta name="keywords" lang="es" content="muflas Fernandez, taller de muflas, sistemas de escape, silenciadores, soldadura de escape, catalizadores, reparación de muflas, instalación de escapes, taller mecánico"> 
+        <meta name="keywords" lang="en" content="Muflas Fernandez, muffler shop, exhaust systems, catalytic converters, silencers, exhaust repair, custom exhaust, exhaust installation, auto repair shop">
+        <meta property="og:title" content="Muflas Fernandez">
+        <meta property="og:description" content="Especialistas en instalación, reparación y mantenimiento de muflas y sistemas de escape. ¡Asegura el máximo rendimiento de tu vehículo en Muflas Fernandez!">
+        <meta property="og:image" content="img/muflas-fernandez-logo-a.png">
+        <link rel="shortcut icon" href="img/muflas-fernandez-logo-a.ico" type="image/x-icon">
+        <link rel="stylesheet" href="css/estilo.css">
+        
+        <!-- Bootstrap 6 CSS -->
+        <link rel="stylesheet" href="css/bootstrap.min.css">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+        
+        <title>Muflas Fernandez | Especialistas en Sistemas de Escape</title>
+
+        <style>
+            :root {
+                --mf-lime: #9ee024;
+                --mf-lime-hover: #8ac71b;
+                --mf-gray-bg: #8e9091;
+                --mf-dark-card: #1e2022;
+            }
+
+            body {
+                background-color: var(--mf-gray-bg);
+                color: #f8f9fa;
+                padding-top: 76px;
+            }
+
+            .text-lime { color: var(--mf-lime) !important; }
+            .bg-lime { background-color: var(--mf-lime) !important; color: #111 !important; }
+            .border-lime { border-color: var(--mf-lime) !important; }
+            
+            .btn-lime {
+                background-color: var(--mf-lime);
+                color: #141414;
+                font-weight: 700;
+                border: none;
+                transition: all 0.2s ease;
+            }
+            .btn-lime:hover {
+                background-color: var(--mf-lime-hover);
+                color: #000;
+                transform: translateY(-2px);
+            }
+
+            .navbar-mf {
+                background-color: rgba(45, 48, 51, 0.92) !important;
+                backdrop-filter: blur(10px);
+                border-bottom: 2px solid rgba(158, 224, 36, 0.35);
+            }
+
+            /* Menú desplegable moderno con opacidad */
+            @media (max-width: 991.98px) {
+                .navbar-collapse-modern {
+                    background-color: rgba(24, 26, 29, 0.95);
+                    backdrop-filter: blur(12px);
+                    border: 1px solid rgba(158, 224, 36, 0.3);
+                    border-radius: 1rem;
+                    padding: 1rem;
+                    margin-top: 0.85rem;
+                    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+                }
+                .navbar-collapse-modern .nav-item {
+                    width: 100%;
+                }
+                .navbar-collapse-modern .nav-link {
+                    padding: 0.75rem 1rem;
+                    border-radius: 0.65rem;
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    transition: background-color 0.2s ease, transform 0.2s ease;
+                }
+                .navbar-collapse-modern .nav-link:hover {
+                    background-color: rgba(158, 224, 36, 0.14);
+                    color: var(--mf-lime) !important;
+                    transform: translateX(4px);
+                }
+            }
+
+            @media (min-width: 992px) {
+                .navbar-nav .nav-link {
+                    position: relative;
+                    padding: 0.5rem 0.75rem;
+                    transition: color 0.2s ease;
+                }
+                .navbar-nav .nav-link:hover {
+                    color: var(--mf-lime) !important;
+                }
+            }
+
+            .hero-banner {
+                min-height: 50vh;
+                background: linear-gradient(rgba(18, 20, 22, 0.78), rgba(18, 20, 22, 0.88)), 
+                            url('img/imagen de banner mufla atras.jpg') center/cover no-repeat;
+            }
+
+            .card-mf-dark {
+                background-color: var(--mf-dark-card);
+                color: #e9ecef;
+                border: 1px solid rgba(255, 255, 255, 0.08);
+            }
+
+            .carousel-img-mf {
+                height: 420px;
+                object-fit: cover;
+            }
+        </style>
+    </head>
+    <body>
+
+        <!-- ================================================================
+             HEADER FIJO: Marca + Menú Escritorio + Menú Móvil (☰)
+             ================================================================ -->
+        <header class="mf-header barra-principal">
+            <div class="container mf-barra-interior barra-interior">
+                <!-- Logotipo y nombre de marca -->
+                <a class="mf-marca marca" href="index.html">
+                    <img src="img/muflas-fernandez-logo-a.png" alt="Logo Muflas Fernandez" width="42" height="42" class="mf-logo-img">
+                    <span>Muflas Fernandez</span>
+                </a>
+
+                <!-- Navegación principal en computadora -->
+                <nav class="mf-enlaces-escritorio enlaces-escritorio" aria-label="Menú de escritorio">
+                    <a href="index.html">Inicio</a>
+                    <a href="lugares.html">Servicios</a>
+                    <!-- <a href="ubicaciones.html">Ubicaciones</a> -->
+                    <a href="actividades.html">Actividades</a>
+
+                    <!-- Submenú desplegable nativo con <details> -->
+                    <details class="mf-submenu submenu">
+                        <summary>Más ▾</summary>
+                        <div class="mf-submenu-contenido submenu-contenido">
+                            <a href="#servicios-carrusel" data-ir-slide="0">Revisión de escape</a>
+                            <a href="#servicios-carrusel" data-ir-slide="1">Reparación</a>
+                            <a href="#servicios-carrusel" data-ir-slide="2">Confección custom</a>
+                        </div>
+                    </details>
+
+                    <!-- Botón destacado de contacto -->
+                    <a class="mf-cta" href="contacto.html">
+                        <i class="bi bi-whatsapp me-1" aria-hidden="true"></i> Contacto
+                    </a>
+                </nav>
+
+                <!-- Botón hamburguesa ☰ visible en móvil / iPhone -->
+                <button
+                    class="mf-boton-hamburguesa boton-hamburguesa"
+                    type="button"
+                    id="botonMenu"
+                    aria-label="Abrir menú"
+                    aria-controls="menuMovil"
+                    aria-expanded="false">
+                    ☰
+                </button>
+            </div>
+
+            <!-- Menú desplegable en móvil / iPhone (se abre agregando .is-open vía JS) -->
+            <nav class="container mf-menu-movil menu-movil" id="menuMovil" aria-label="Menú móvil">
+                <a href="index.html">Inicio</a>
+                <a href="lugares.html">Servicios</a>
+                <!-- <a href="ubicaciones.html">Ubicaciones</a> -->
+                <a href="actividades.html">Actividades</a>
+
+                <!-- Submenú desplegable dentro del menú móvil -->
+                <details class="mf-submenu-movil">
+                    <summary>Más ▾</summary>
+                    <div class="mf-submenu-movil-lista">
+                        <a href="actividades.html#servicios-carrusel" data-ir-slide="0">Revisión de escape</a>
+                        <a href="#servicios-carrusel" data-ir-slide="1">Reparación</a>
+                        <a href="#servicios-carrusel" data-ir-slide="2">Confección custom</a>
+                    </div>
+                </details>
+
+                <a class="mf-cta mf-cta-movil" href="contacto.html">
+                    <i class="bi bi-whatsapp me-1" aria-hidden="true"></i> Contacto
+                </a>
+            </nav>
+        </header>
+
+        <main id="contenido"> 
+            <!-- Banner Principal -->
+            <section id="banner" class="hero-banner d-flex align-items-center text-white py-5">
+                <div class="container py-4">
+                    <div class="row justify-content-center text-center">
+                        <div class="col-12 col-lg-9">
+                            <span class="badge bg-lime text-uppercase px-3 py-2 rounded-pill mb-3">
+                                Calidad y Garantía Automotriz
+                            </span>
+                            <h1 class="display-4 fw-bold mb-3 text-lime">Muflas Fernandez</h1>
+                            <p class="lead text-light text-opacity-75 mb-4 mx-auto" style="max-width: 680px;">
+                                Optimiza el Escape y Libera la Potencia de tu Vehículo
+                            </p>
+                            <div class="d-flex flex-column flex-sm-row justify-content-center gap-3">
+                                <a href="contacto.html" class="btn btn-lime btn-lg px-4 shadow">
+                                    Agenda tu cita ahora
+                                </a>
+                                <a href="#servicio2" class="btn btn-outline-light btn-lg px-4">
+                                    Ver servicios
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Carrusel Bootstrap -->
+            <section class="py-5">
+                <div class="container">
+                    <div id="carouselMuflas" class="carousel slide rounded-4 overflow-hidden shadow border border-lime border-opacity-25" data-bs-ride="carousel">
+                        <div class="carousel-indicators">
+                            <button type="button" data-bs-target="#carouselMuflas" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                            <button type="button" data-bs-target="#carouselMuflas" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                            <button type="button" data-bs-target="#carouselMuflas" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                        </div>
+
+                        <div class="carousel-inner">
+                            <div class="carousel-item active">
+                                <img src="img/Mecanico bajando mufla.jpg" class="d-block w-100 carousel-img-mf" alt="Revisión y desmontaje de sistema de escape">
+                                <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-75 rounded-3 px-3 py-2">
+                                    <h5 class="text-lime fw-bold mb-1">Revisión de Sistema de Escape</h5>
+                                    <p class="small mb-0">Inspección de tuberías, soportes y catalizadores.</p>
+                                </div>
+                            </div>
+                            <div class="carousel-item">
+                                <img src="img/Soldadura .mic.jpg" class="d-block w-100 carousel-img-mf" alt="Soldadura y reparación de escapes">
+                                <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-75 rounded-3 px-3 py-2">
+                                    <h5 class="text-lime fw-bold mb-1">Reparación y Soldadura</h5>
+                                    <p class="small mb-0">Solución de fugas, silenciadores y flexibles.</p>
+                                </div>
+                            </div>
+                            <div class="carousel-item">
+                                <img src="img/confección de sistema de escape.png" class="d-block w-100 carousel-img-mf" alt="Confección de sistemas de escape a medida">
+                                <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-75 rounded-3 px-3 py-2">
+                                    <h5 class="text-lime fw-bold mb-1">Confección a Medida</h5>
+                                    <p class="small mb-0">Instalación y fabricación de líneas de escape.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button class="carousel-control-prev" type="button" data-bs-target="#carouselMuflas" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Anterior</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#carouselMuflas" data-bs-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Siguiente</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sección de Ventajas -->
+            <section id="servicio" class="py-5 bg-dark border-top border-bottom border-secondary border-opacity-25"> 
+                <div class="container py-3">
+                    <div class="row justify-content-center text-center mb-5">
+                        <div class="col-12 col-lg-8">
+                            <h2 class="fw-bold text-lime mb-3">Taller especializado en reparación, modificación y mantenimiento de sistemas de escape</h2>
+                            <p class="text-light text-opacity-75 fs-5 mb-0">
+                                Nos encargamos de que tu vehículo mantenga el sonido ideal, pase las pruebas de emisiones y funcione al máximo nivel.
+                            </p>
+                        </div>
+                    </div>
+                
+                    <div class="row g-4">
+                        <div class="col-12 col-md-4">
+                            <div class="card h-100 card-mf-dark rounded-4 p-4 text-center">
+                                <div class="mx-auto mb-3 d-flex align-items-center justify-content-center bg-lime rounded-circle" style="width: 60px; height: 60px;">
+                                    <i class="bi bi-wrench-adjustable-circle fs-3"></i>
+                                </div>
+                                <h3 class="h5 fw-bold text-lime">Diagnóstico Preciso</h3>
+                                <p class="text-light text-opacity-75 small mb-0">Inspección detallada de fugas, sensores, silenciadores y flujo de gases.</p>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-4">
+                            <div class="card h-100 card-mf-dark rounded-4 p-4 text-center">
+                                <div class="mx-auto mb-3 d-flex align-items-center justify-content-center bg-lime rounded-circle" style="width: 60px; height: 60px;">
+                                    <i class="bi bi-shield-check fs-3"></i>
+                                </div>
+                                <h3 class="h5 fw-bold text-lime">Trabajo Garantizado</h3>
+                                <p class="text-light text-opacity-75 small mb-0">Soldaduras resistentes y repuestos de calidad para su vehículo.</p>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-4">
+                            <div class="card h-100 card-mf-dark rounded-4 p-4 text-center">
+                                <div class="mx-auto mb-3 d-flex align-items-center justify-content-center bg-lime rounded-circle" style="width: 60px; height: 60px;">
+                                    <i class="bi bi-speedometer2 fs-3"></i>
+                                </div>
+                                <h3 class="h5 fw-bold text-lime">Máximo Rendimiento</h3>
+                                <p class="text-light text-opacity-75 small mb-0">Sistemas originales o deportivos a medida para mejor respuesta y sonido.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Sección de Actividades del Taller -->
+            <section id="servicios1" class="py-5">
+                <div class="container py-3">
+                
+                    <!-- Encabezado principal de la sección (estilo Card introductoria) -->
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <div class="card card-mf-dark rounded-4 p-4 text-center shadow border border-lime border-opacity-50">
+                                <h2 class="fw-bold display-6 mb-2">
+                                    <a href="actividades.html" class="text-decoration-none text-lime">Diferentes Actividades del taller</a>
+                                </h2>
+                                <p class="text-white fs-5 mb-0">Potencia, sonido y mantenimiento para tu escape</p>
+                            </div>
+                        </div>
+                    </div> <!-- fin de la primera fila -->
+                
+                    <!-- Fila 2: Tres variantes de Cards de Bootstrap (3 columnas) -->
+                    <div class="row g-4 mb-4">
+                    
+                        <!-- Tarjeta 1: Imagen arriba (card-img-top) + cuerpo + botón -->
+                        <div class="col-12 col-md-4">
+                            <article class="card h-100 card-mf-dark rounded-4 overflow-hidden shadow border border-secondary border-opacity-25">
+                                <img src="img/Mecanico bajando mufla.jpg" alt="Catalizador y 2 muflas" class="card-img-top object-fit-cover" style="height: 220px;">
+                                <div class="card-body d-flex flex-column justify-content-between p-4">
+                                    <div>
+                                        <h3 class="card-title h5 fw-bold text-lime">Revisión de Sistema de Escape</h3>
+                                        <h4 class="card-subtitle h6 mb-3 text-white-50">Diagnóstico preventivo</h4>
+                                        <p class="card-text text-light text-opacity-75 small">
+                                            Inspección completa de tuberías, silenciador, soportes y catalizador para detectar fugas, corrosión o vibraciones a tiempo.
+                                        </p>
+                                    </div>
+                                    <div class="pt-2">
+                                        <a href="lugares.html#servicios-carrusel" class="btn btn-outline-light border-lime text-lime btn-sm px-3">Ver más</a>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                    
+                        <!-- Tarjeta 2: Cuerpo arriba + imagen abajo (card-img-bottom) -->
+                        <div class="col-12 col-md-4">
+                            <article class="card h-100 card-mf-dark rounded-4 overflow-hidden shadow border border-secondary border-opacity-25">
+                                <div class="card-body d-flex flex-column justify-content-between p-4">
+                                    <div>
+                                        <h3 class="card-title h5 fw-bold text-lime">Reparación de Escape y Catalizadores</h3>
+                                        <h4 class="card-subtitle h6 mb-3 text-white-50">Soldadura y reemplazo</h4>
+                                        <p class="card-text text-light text-opacity-75 small">
+                                            Corrección de fugas, soldadura MIG especializada y cambio de flexibles o catalizadores para cumplir con la revisión vehicular.
+                                        </p>
+                                    </div>
+                                    <div class="pt-2">
+                                        <a href="lugares.html#servicios-carrusel" class="btn btn-outline-light border-lime text-lime btn-sm px-3">Ver más</a>
+                                    </div>
+                                </div>
+                                <img src="img/Soldadura .mic.jpg" alt="Soldando escape" class="card-img-bottom object-fit-cover" style="height: 220px;">
+                            </article>
+                        </div>
+                    
+                        <!-- Tarjeta 3: Imagen arriba + lista integrada (list-group-flush) + cuerpo -->
+                        <div class="col-12 col-md-4">
+                            <article class="card h-100 card-mf-dark rounded-4 overflow-hidden shadow border border-secondary border-opacity-25">
+                                <img src="img/confección de sistema de escape.png" alt="Confección del sistema de escape" class="card-img-top object-fit-cover" style="height: 220px;">
+                                <ul class="list-group list-group-flush">
+                                    <li class="list-group-item bg-dark text-light border-secondary border-opacity-25 small">
+                                        <i class="bi bi-check2-circle text-lime me-2" aria-hidden="true"></i>Tubería en acero inoxidable a medida
+                                    </li>
+                                    <li class="list-group-item bg-dark text-light border-secondary border-opacity-25 small">
+                                        <i class="bi bi-check2-circle text-lime me-2" aria-hidden="true"></i>Colillas estéticas y resonadores deportivos
+                                    </li>
+                                    <li class="list-group-item bg-dark text-light border-secondary border-opacity-25 small">
+                                        <i class="bi bi-check2-circle text-lime me-2" aria-hidden="true"></i>Optimización de sonido y flujo de gases
+                                    </li>
+                                </ul>
+                                <div class="card-body d-flex flex-column justify-content-between p-4">
+                                    <p class="card-text text-light text-opacity-75 small">
+                                        Confección de sistema de escape custom adaptado a la cilindrada y estilo de tu vehículo.
+                                    </p>
+                                    <div>
+                                        <a href="lugares.html#servicios-carrusel" class="btn btn-outline-light border-lime text-lime btn-sm px-3">Ver más</a>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                    
+                    </div> <!-- fin de la segunda fila -->
+                
+                    <!-- Fila 3: Dos tarjetas con Header/Footer y Blockquote (2 columnas) -->
+                    <div class="row g-4">
+                    
+                        <!-- Tarjeta con card-header y card-footer (contiene tu texto descriptivo principal) -->
+                        <div class="col-12 col-md-7">
+                            <div class="card h-100 card-mf-dark rounded-4 shadow border-start border-lime border-4">
+                                <div class="card-header bg-transparent border-secondary border-opacity-25 text-lime fw-bold">
+                                    Especialistas en Sistemas de Escape
+                                </div>
+                                <div class="card-body p-4">
+                                    <h3 class="card-title h5 text-white fw-bold mb-3">Soluciones integrales para todo tipo de vehículo</h3>
+                                    <p class="card-text text-light text-opacity-75 lh-lg mb-0">
+                                        En nuestro taller nos especializamos en la reparación, fabricación y optimización integral de sistemas de escape para todo tipo de vehículos. Realizamos desde el diagnóstico y soldadura de fugas o picaduras, hasta el reemplazo de silenciadores, flexibles y convertidores catalíticos de alta calidad, garantizando que tu carro cumpla con la normativa de emisiones y apruebe la revisión vehicular. Además, diseñamos e instalamos sistemas deportivos a medida (custom) en acero inoxidable, colillas estéticas y componentes de alto rendimiento para mejorar la potencia, el sonido y el flujo de los gases.
+                                    </p>
+                                </div>
+                                <div class="card-footer bg-transparent border-secondary border-opacity-25 d-flex justify-content-between align-items-center">
+                                    <span class="small text-white-50">Garantía y precisión en cada trabajo</span>
+                                    <a href="contacto.html" class="btn btn-lime btn-sm fw-bold px-3">Agendar cita</a>
+                                </div>
+                            </div>
+                        </div>
+                    
+                        <!-- Tarjeta centrada con cita (blockquote) -->
+                        <div class="col-12 col-md-5">
+                            <div class="card h-100 card-mf-dark rounded-4 text-center shadow border border-lime border-opacity-50">
+                                <div class="card-header bg-transparent border-secondary border-opacity-25 text-lime fw-bold">
+                                    Compromiso de Taller
+                                </div>
+                                <div class="card-body d-flex align-items-center justify-content-center p-4">
+                                    <blockquote class="blockquote mb-0">
+                                        <p class="card-text text-light fs-6 lh-lg mb-3">
+                                            “Un sistema de escape bien calibrado no solo libera el verdadero sonido y potencia del motor, también protege el ambiente y asegura tu tranquilidad en carretera.”
+                                        </p>
+                                        <footer class="blockquote-footer text-lime mt-2">
+                                            Equipo técnico <cite title="Muflas Fernandez">Muflas Fernandez</cite>
+                                        </footer>
+                                    </blockquote>
+                                </div>
+                            </div>
+                        </div>
+                    
+                    </div> <!-- fin de la tercera fila -->
+                
+                </div> <!-- fin del contenedor -->
+            </section>
+
+            <!-- Sección Servicios Principales -->
+
+        </main>
+
+         <!-- ================================================================
+             FOOTER
+             ================================================================ -->
+        <footer id="pie-pagina" class="mf-footer pt-5" aria-label="Pie de página">
+            <div class="container pb-4">
+                <div class="row g-4">
+                    <!-- Columna 1: Identidad de marca, descripción y redes sociales -->
+                    <div class="col-12 col-lg-4">
+                        <a class="mf-footer-marca" href="#banner">
+                            <img src="img/muflas-fernandez-logo-a.png" alt="Logo Muflas Fernandez" width="42" height="42" class="mf-logo-img">
+                            <span>Muflas Fernandez</span>
+                        </a>
+                        <p class="text-white-50 small mt-3 mb-0">
+                            Potencia, rendimiento y garantía en sistemas de escape para tu vehículo.
+                            Acompañamos cada proyecto con soluciones a la medida.
+                        </p>
+
+                        <h2 class="mf-footer-titulo mt-4">Síguenos</h2>
+                        <nav class="mf-footer-redes" aria-label="Redes Sociales">
+                            <a class="mf-red-btn" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
+                                <i class="bi bi-facebook" aria-hidden="true"></i>
+                                <span class="visually-hidden">Facebook</span>
+                            </a>
+                            <a class="mf-red-btn" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+                                <i class="bi bi-instagram" aria-hidden="true"></i>
+                                <span class="visually-hidden">Instagram</span>
+                            </a>
+                            <a class="mf-red-btn" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube">
+                                <i class="bi bi-youtube" aria-hidden="true"></i>
+                                <span class="visually-hidden">YouTube</span>
+                            </a>
+                            <a class="mf-red-btn" href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok">
+                                <i class="bi bi-tiktok" aria-hidden="true"></i>
+                                <span class="visually-hidden">TikTok</span>
+                            </a>
+                            <a class="mf-red-btn text-lime" href="https://wa.link/3djsip" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp">
+                                <i class="bi bi-whatsapp" aria-hidden="true"></i>
+                                <span class="visually-hidden">WhatsApp</span>
+                            </a>
+                        </nav>
+                    </div>
+
+                    <!-- Columna 2: Enlaces principales del sitio -->
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <h2 class="mf-footer-titulo">Explorar</h2>
+                        <ul class="mf-footer-lista">
+                            <li><a href="index.html" class="mf-footer-link">Inicio</a></li>
+                            <li><a href="lugares.html" class="mf-footer-link">Servicios</a></li>
+                            <!-- <li><a href="ubicaciones.html" class="mf-footer-link">Ubicaciones</a></li> -->
+                            <li><a href="actividades.html" class="mf-footer-link">Actividades</a></li>
+                            <li><a href="contacto.html" class="mf-footer-link">Contacto</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Columna 3: Acceso directo a cada diapositiva del carrusel -->
+                    <div class="col-6 col-md-4 col-lg-3">
+                        <h2 class="mf-footer-titulo">Servicios</h2>
+                        <ul class="mf-footer-lista">
+                            <li><a href="#servicios-carrusel" data-ir-slide="0" class="mf-footer-link">Revisión de escape</a></li>
+                            <li><a href="#servicios-carrusel" data-ir-slide="1" class="mf-footer-link">Reparación de sistema</a></li>
+                            <li><a href="#servicios-carrusel" data-ir-slide="2" class="mf-footer-link">Confección de escape</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Columna 4: Datos de contacto -->
+                    <div class="col-12 col-md-4 col-lg-3" id="contacto">
+                        <h2 class="mf-footer-titulo">Contacto</h2>
+                        <address class="small text-white-50 mb-2 fst-normal">
+                            <div class="mb-2"><i class="bi bi-geo-alt text-lime me-1" aria-hidden="true"></i> San José, Costa Rica</div>
+                            <div class="mb-2"><i class="bi bi-envelope text-lime me-1" aria-hidden="true"></i> <a href="mailto:info@muflasfernandez.com" class="mf-footer-link">info@muflasfernandez.com</a></div>
+                            <div><i class="bi bi-clock text-lime me-1" aria-hidden="true"></i> Lunes a viernes, 8:00 a. m. – 5:00 p. m.</div>
+                        </address>
+                        <!-- <p class="small text-white-50 fst-italic mb-0">Ajusta el correo y ubicación exacta del taller si lo requieres.</p> -->
+                    </div>
+                </div>
+
+                <!-- Fila inferior del cuerpo del footer: formulario de bol etín -->
+                <div class="mf-footer-boletin mt-5">
+                    <div class="row g-3 align-items-center">
+                        <div class="col-12 col-lg-6">
+                            <h2 class="h5 fw-bold text-lime mb-2">Suscríbete a nuestro boletín</h2>
+                            <p class="text-white-50 small mb-0">
+                                Recibe novedades, promociones y consejos para el cuidado de tu vehículo.
+                            </p>
+                        </div>
+                        <div class="col-12 col-lg-6">
+                            <form id="form-boletin" novalidate>
+                                <label for="correo-boletin" class="form-label small text-white-50">Correo electrónico</label>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <input class="form-control flex-grow-1 bg-dark text-white border-secondary" id="correo-boletin" name="correo" type="email" placeholder="nombre@ejemplo.com" autocomplete="email" required>
+                                    <button class="btn btn-lime fw-bold px-4" type="submit">Suscribirme</button>
+                                </div>
+                                <p class="small text-lime mt-2 mb-0" id="mensaje-boletin" role="status" aria-live="polite"></p>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Franja inferior: copyright y enlaces legales -->
+            <div class="mf-footer-inferior py-3">
+                <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3 small text-white-50">
+                    <span>
+                        Muflas Fernandez &copy; <span id="anio-actual">2026</span> - Todos los derechos reservados
+                    </span>
+                    <nav class="d-flex flex-wrap justify-content-center gap-3" aria-label="Enlaces legales">
+                        <a href="#privacidad" class="mf-footer-link">Políticas de Privacidad</a>
+                        <a href="#terminos" class="mf-footer-link">Términos de uso</a>
+                        <a href="#accesibilidad" class="mf-footer-link">Accesibilidad</a>
+                        <a href="#banner" class="text-lime text-decoration-none">Volver arriba ↑</a>
+                    </nav>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Bundle de JavaScript de Bootstrap 6 -->
+        <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js"></script>
+
+        <!-- Script principal: sincronización del carrusel, menú móvil, respaldo de imágenes y boletín -->
+        <script>
+            document.addEventListener("DOMContentLoaded", () => {
+                // 1. Información detallada vinculada a cada diapositiva (0 = Revisión, 1 = Reparación, 2 = Confección)
+                const serviciosData = [
+                    {
+                        titulo: "Revisión de Sistema de Escape",
+                        descripcion: "Evaluamos de forma integral el estado de tu mufla, silenciador, catalizador y tuberías. Detectamos fugas de gases, picaduras, desprendimientos internos y ruidos anormales para garantizar que tu vehículo funcione con total potencia, mantenga un sonido óptimo y cumpla con las normas de emisiones vehiculares.",
+                        factores: [
+                            "Inspección visual y estructural: Detección de fugas, corrosión o grietas en la tubería.",
+                            "Evaluación del catalizador y silenciador: Comprobación del flujo de gases y control de ruido.",
+                            "Revisión de soportes y empaques: Verificación de fijaciones para evitar vibraciones o golpes contra el chasis.",
+                            "Diagnóstico de emisiones: Asegurar que el sistema cumpla con los estándares para la revisión vehicular."
+                        ]
+                    },
+                    {
+                        titulo: "Reparación de Sistema de Escape",
+                        descripcion: "En Muflas Fernández nos encargamos de diagnosticar y corregir cualquier fallo en el flujo de gases de tu vehículo. Reparamos y soldamos tuberías picadas o con fugas, reemplazamos silenciadores dañados, flexibles y convertidores catalíticos desgastados. De esta forma, eliminamos ruidos molestos, reducimos las emisiones contaminantes y garantizamos que tu auto recupere su potencia original y cumpla con las pruebas de revisión vehicular.",
+                        factores: [
+                            "Localización de fugas o picaduras: Se realiza una inspección visual y auditiva para detectar fisuras, grietas o zonas corroídas en la tubería, uniones, empaques o silenciadores que provoquen fugas de gases y ruido excesivo.",
+                            "Nivel de emisiones contaminantes y catalizador: Se evalúa el estado del convertidor catalítico para verificar que los gases nocivos se estén transformando adecuadamente y así garantizar el cumplimiento de las normativas de revisión vehicular.",
+                            "Estado de soportes, flexibles y vibración: Se revisan las gomas, sujetadores y el tubo flexible del escape, los cuales absorben el movimiento del motor y evitan que la vibración fracture la tubería o golpee el chasis del auto.",
+                            "Flujo de gases y contrapresión: Se analiza que el sistema no presente obstrucciones internas (como un catalizador fundido o silenciador colapsado) que ahoguen el motor, reduzcan la potencia o aumenten el consumo de combustible."
+                        ]
+                    },
+                    {
+                        titulo: "Confección de Sistema de Escape",
+                        descripcion: "En Muflas Fernández diseñamos y fabricamos sistemas de escape a la medida (custom) y de alto rendimiento. Ya sea que busques mejorar el flujo de gases, potenciar el sonido deportivo de tu motor o adaptar tuberías especiales en acero inoxidable, nuestro equipo confecciona cada componente con precisión milimétrica para asegurar un acople perfecto y un desempeño superior en tu vehículo.",
+                        factores: [
+                            "Diámetro y grosor de la tubería: Se calcula el diámetro adecuado (en pulgadas) según la cilindrada y potencia del motor para garantizar un flujo de gases óptimo sin perder la compresión necesaria.",
+                            "Material y resistencia (Acero Inoxidable): Se selecciona el tipo de material adecuado —generalmente acero inoxidable de alta calidad— para asegurar durabilidad frente a altas temperaturas, corrosión y condiciones de la carretera.",
+                            "Diseño de curvas y trayectorias: Se trazan las rutas de la tubería evitando dobleces pronunciados o restricciones que frenen la salida de los gases, logrando una evacuación fluida y eficiente.",
+                            "Acústica y tipo de silenciador/resonador: Se consideran los gustos del cliente y los límites de ruido permitidos para elegir los componentes internos (cámaras, mallas o fibra) que ofrezcan el tono deportivo y elegante deseado sin generar zumbidos molestos en la cabina."
+                        ]
+                    }
+                ];
+
+                const detalleContenedor = document.getElementById("detalle-servicio-activo");
+                const carruselEl = document.getElementById("carruselServicios");
+
+                // Renderiza el bloque de información inferior según el índice activo
+                function renderizarServicio(index) {
+                    const item = serviciosData[index] || serviciosData[0];
+                    if (!detalleContenedor) return;
+
+                    const listaHtml = item.factores
+                        .map((factor) => `
+                            <li class="d-flex align-items-start gap-2">
+                                <i class="bi bi-check-circle-fill text-lime mt-1" aria-hidden="true"></i>
+                                <span>${factor}</span>
+                            </li>
+                        `)
+                        .join("");
+
+                    detalleContenedor.innerHTML = `
+                        <div class="d-flex flex-column justify-content-between h-100">
+                            <div>
+                                <h2 class="h3 fw-bold text-lime mb-3">${item.titulo}</h2>
+                                <p class="text-light text-opacity-75 lh-lg mb-4">${item.descripcion}</p>
+                                <h3 class="h5 fw-bold text-lime mb-3">Tomamos en cuenta varios factores:</h3>
+                                <ul class="list-unstyled d-flex flex-column gap-2 text-light text-opacity-75 mb-4">
+                                    ${listaHtml}
+                                </ul>
+                            </div>
+                            <div>
+                                <a href="contacto.html" class="btn-card btn btn-lime fw-bold px-4 py-2 shadow-sm">Contactar</a>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                renderizarServicio(0);
+
+                // Sincroniza el panel inferior cada vez que cambia el carrusel
+                if (carruselEl) {
+                    carruselEl.addEventListener("slide.bs.carousel", (event) => {
+                        if (typeof event.to === "number") {
+                            renderizarServicio(event.to);
+                        }
+                    });
+
+                    carruselEl.addEventListener("slid.bs.carousel", () => {
+                        const items = Array.from(carruselEl.querySelectorAll(".carousel-item"));
+                        const activeIndex = items.findIndex((el) => el.classList.contains("active"));
+                        if (activeIndex !== -1) {
+                            renderizarServicio(activeIndex);
+                        }
+                    });
+                }
+
+                // 2. Menú hamburguesa ☰ para móvil / iPhone
+                const botonMenu = document.getElementById("botonMenu");
+                const menuMovil = document.getElementById("menuMovil");
+
+                if (botonMenu && menuMovil) {
+                    botonMenu.addEventListener("click", (event) => {
+                        event.stopPropagation();
+                        const estaAbierto = menuMovil.classList.toggle("is-open");
+                        botonMenu.setAttribute("aria-expanded", String(estaAbierto));
+                        botonMenu.setAttribute("aria-label", estaAbierto ? "Cerrar menú" : "Abrir menú");
+                    });
+
+                    menuMovil.querySelectorAll("a").forEach((enlace) => {
+                        enlace.addEventListener("click", () => {
+                            menuMovil.classList.remove("is-open");
+                            botonMenu.setAttribute("aria-expanded", "false");
+                        });
+                    });
+                }
+
+                // Enlaces que llevan a una diapositiva específica del carrusel
+                document.querySelectorAll("[data-ir-slide]").forEach((enlace) => {
+                    enlace.addEventListener("click", () => {
+                        const idx = Number(enlace.getAttribute("data-ir-slide"));
+                        renderizarServicio(idx);
+                        if (carruselEl && window.bootstrap?.Carousel) {
+                            window.bootstrap.Carousel.getOrCreateInstance(carruselEl).to(idx);
+                        }
+                    });
+                });
+
+                // Cierra el <details> de escritorio al hacer clic fuera
+                document.addEventListener("click", (event) => {
+                    const submenu = document.querySelector(".mf-submenu");
+                    if (submenu && submenu.hasAttribute("open") && !submenu.contains(event.target)) {
+                        submenu.removeAttribute("open");
+                    }
+                });
+
+                // 3. Respaldo visual si alguna imagen no carga
+                document.querySelectorAll("img[data-mostrar-alternativa]").forEach((img) => {
+                    const aviso = img.parentElement?.querySelector(".mf-sin-imagen");
+                    const mostrarAviso = () => {
+                        img.classList.add("d-none");
+                        if (aviso) aviso.hidden = false;
+                    };
+                    img.addEventListener("error", mostrarAviso);
+                    if (img.complete && img.naturalWidth === 0) {
+                        mostrarAviso();
+                    }
+                });
+
+                // 4. Actualización automática del año en el footer
+                const anioActual = document.getElementById("anio-actual");
+                if (anioActual) {
+                    anioActual.textContent = String(new Date().getFullYear());
+                }
+
+                // 5. Validación y mensaje de confirmación del boletín informativo
+                const formBoletin = document.getElementById("form-boletin");
+                const correoBoletin = document.getElementById("correo-boletin");
+                const mensajeBoletin = document.getElementById("mensaje-boletin");
+
+                if (formBoletin && correoBoletin && mensajeBoletin) {
+                    formBoletin.addEventListener("submit", (event) => {
+                        event.preventDefault();
+                        const valor = correoBoletin.value.trim();
+                        if (!valor || !correoBoletin.checkValidity()) {
+                            mensajeBoletin.textContent = "Por favor ingresa un correo electrónico válido.";
+                            return;
+                        }
+                        mensajeBoletin.textContent = `¡Listo! Registramos ${valor} para recibir novedades.`;
+                        formBoletin.reset();
+                    });
+                }
+            });
+        </script>
+    </body>
+</html>

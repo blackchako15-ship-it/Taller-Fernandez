@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="author" content="Steve Isaac Araya Lobo">
+        <meta name="owner" content="Muflas Fernandez">
+        <meta name="description" content="Contáctanos en Muflas Fernandez. Especialistas en reparación, instalación y mantenimiento de muflas y sistemas de escape."> 
+        <link rel="shortcut icon" href="img/muflas-fernandez-logo-a.ico" type="image/x-icon">
+        
+        <!-- Bootstrap 6 CSS -->
+        <link rel="stylesheet" href="css/bootstrap.min.css">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+        <link rel="stylesheet" href="css/estilo.css">
+        
+        <title>Contacto - Muflas Fernandez</title>
+
+        <style>
+            :root {
+                --mf-lime: #9ee024;
+                --mf-lime-hover: #8ac71b;
+                --mf-gray-bg: #8e9091;
+                --mf-dark-card: #1e2022;
+            }
+
+            body {
+                background-color: var(--mf-gray-bg);
+                color: #f8f9fa;
+                padding-top: 76px;
+            }
+
+            .text-lime { color: var(--mf-lime) !important; }
+            .bg-lime { background-color: var(--mf-lime) !important; color: #111 !important; }
+            .border-lime { border-color: var(--mf-lime) !important; }
+            
+            .btn-lime {
+                background-color: var(--mf-lime);
+                color: #141414;
+                font-weight: 700;
+                border: none;
+                transition: all 0.2s ease;
+            }
+            .btn-lime:hover {
+                background-color: var(--mf-lime-hover);
+                color: #000;
+                transform: translateY(-2px);
+            }
+
+            .navbar-mf {
+                background-color: rgba(45, 48, 51, 0.92) !important;
+                backdrop-filter: blur(10px);
+                border-bottom: 2px solid rgba(158, 224, 36, 0.35);
+            }
+
+            /* Menú desplegable moderno con opacidad */
+            @media (max-width: 991.98px) {
+                .navbar-collapse-modern {
+                    background-color: rgba(24, 26, 29, 0.95);
+                    backdrop-filter: blur(12px);
+                    border: 1px solid rgba(158, 224, 36, 0.3);
+                    border-radius: 1rem;
+                    padding: 1rem;
+                    margin-top: 0.85rem;
+                    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+                }
+                .navbar-collapse-modern .nav-item {
+                    width: 100%;
+                }
+                .navbar-collapse-modern .nav-link {
+                    padding: 0.75rem 1rem;
+                    border-radius: 0.65rem;
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    transition: background-color 0.2s ease, transform 0.2s ease;
+                }
+                .navbar-collapse-modern .nav-link:hover {
+                    background-color: rgba(158, 224, 36, 0.14);
+                    color: var(--mf-lime) !important;
+                    transform: translateX(4px);
+                }
+            }
+
+            @media (min-width: 992px) {
+                .navbar-nav .nav-link {
+                    position: relative;
+                    padding: 0.5rem 0.75rem;
+                    transition: color 0.2s ease;
+                }
+                .navbar-nav .nav-link:hover {
+                    color: var(--mf-lime) !important;
+                }
+            }
+
+            .hero-banner {
+                min-height: 50vh;
+                background: linear-gradient(rgba(18, 20, 22, 0.78), rgba(18, 20, 22, 0.88)), 
+                            url('img/imagen de banner mufla atras.jpg') center/cover no-repeat;
+            }
+
+            .card-mf-dark {
+                background-color: var(--mf-dark-card);
+                color: #e9ecef;
+                border: 1px solid rgba(255, 255, 255, 0.08);
+            }
+        </style>
+    </head>
+    <body>
+
+        <!-- ================================================================
+             HEADER FIJO: Marca + Menú Escritorio + Menú Móvil (☰)
+             ================================================================ -->
+        <header class="mf-header barra-principal">
+            <div class="container mf-barra-interior barra-interior">
+                <!-- Logotipo y nombre de marca -->
+                <a class="mf-marca marca" href="index.html">
+                    <img src="img/muflas-fernandez-logo-a.png" alt="Logo Muflas Fernandez" width="42" height="42" class="mf-logo-img">
+                    <span>Muflas Fernandez</span>
+                </a>
+
+                <!-- Navegación principal en computadora -->
+                <nav class="mf-enlaces-escritorio enlaces-escritorio" aria-label="Menú de escritorio">
+                    <a href="index.html">Inicio</a>
+                    <a href="lugares.html">Servicios</a>
+                    <!-- <a href="ubicaciones.html">Ubicaciones</a> -->
+                    <a href="actividades.html">Actividades</a>
+
+                    <!-- Submenú desplegable nativo con <details> -->
+                    <details class="mf-submenu submenu">
+                        <summary>Más ▾</summary>
+                        <div class="mf-submenu-contenido submenu-contenido">
+                            <a href="#servicios-carrusel" data-ir-slide="0">Revisión de escape</a>
+                            <a href="#servicios-carrusel" data-ir-slide="1">Reparación</a>
+                            <a href="#servicios-carrusel" data-ir-slide="2">Confección custom</a>
+                        </div>
+                    </details>
+
+                    <!-- Botón destacado de contacto -->
+                    <a class="mf-cta" href="contacto.html">
+                        <i class="bi bi-whatsapp me-1" aria-hidden="true"></i> Contacto
+                    </a>
+                </nav>
+
+                <!-- Botón hamburguesa ☰ visible en móvil / iPhone -->
+                <button
+                    class="mf-boton-hamburguesa boton-hamburguesa"
+                    type="button"
+                    id="botonMenu"
+                    aria-label="Abrir menú"
+                    aria-controls="menuMovil"
+                    aria-expanded="false">
+                    ☰
+                </button>
+            </div>
+
+            <!-- Menú desplegable en móvil / iPhone (se abre agregando .is-open vía JS) -->
+            <nav class="container mf-menu-movil menu-movil" id="menuMovil" aria-label="Menú móvil">
+                <a href="index.html">Inicio</a>
+                <a href="lugares.html">Servicios</a>
+                <!-- <a href="ubicaciones.html">Ubicaciones</a> -->
+                <a href="actividades.html">Actividades</a>
+
+                <!-- Submenú desplegable dentro del menú móvil -->
+                <details class="mf-submenu-movil">
+                    <summary>Más ▾</summary>
+                    <div class="mf-submenu-movil-lista">
+                        <a href="actividades.html#servicios-carrusel" data-ir-slide="0">Revisión de escape</a>
+                        <a href="#servicios-carrusel" data-ir-slide="1">Reparación</a>
+                        <a href="#servicios-carrusel" data-ir-slide="2">Confección custom</a>
+                    </div>
+                </details>
+
+                <a class="mf-cta mf-cta-movil" href="contacto.html">
+                    <i class="bi bi-whatsapp me-1" aria-hidden="true"></i> Contacto
+                </a>
+            </nav>
+        </header>
+
+        <main> 
+            <!-- Banner Principal -->
+            <section id="banner" class="hero-banner d-flex align-items-center text-white py-5">
+                <div class="container py-4">
+                    <div class="row justify-content-center text-center">
+                        <div class="col-12 col-lg-9">
+                            <span class="badge bg-lime text-uppercase px-3 py-2 rounded-pill mb-3">
+                                Estamos para atenderle
+                            </span>
+                            <h1 class="display-4 fw-bold mb-3 text-lime">Muflas Fernandez</h1>
+                            <p class="lead text-light text-opacity-75 mb-0">¿Necesita un servicio personalizado para su vehículo?</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sección de Contacto -->
+            <section class="py-5">
+                <div class="container py-3">
+                    <div class="text-center mb-5">
+                        <h2 class="fw-bold display-6 text-white"><span>Contáctenos</span></h2>
+                        <div class="mx-auto bg-lime rounded-pill mt-2" style="width: 60px; height: 4px;"></div>
+                    </div>
+
+                    <div class="row g-4 justify-content-center">
+                        <!-- Formulario de contacto -->
+                        <div class="col-12 col-lg-7">
+                            <div class="card card-mf-dark rounded-4 p-4 p-md-5 shadow">
+                                <h3 class="h4 fw-bold text-lime mb-4">Formulario para contacto</h3>
+                                <form action="">
+                                    <div class="mb-3">
+                                        <label class="form-label text-light small fw-semibold">Nombre</label>
+                                        <input type="text" name="fullname" class="form-control bg-dark text-white border-secondary">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label text-light small fw-semibold">Correo</label>
+                                        <input type="email" name="email" class="form-control bg-dark text-white border-secondary">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label text-light small fw-semibold">Teléfono</label>
+                                        <input type="tel" name="phone" class="form-control bg-dark text-white border-secondary">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label text-light small fw-semibold">Asunto</label>
+                                        <input type="text" name="affair" class="form-control bg-dark text-white border-secondary">
+                                    </div>
+                                    <div class="mb-4">
+                                        <label class="form-label text-light small fw-semibold">Mensaje</label>
+                                        <textarea name="message" rows="3" class="form-control bg-dark text-white border-secondary"></textarea>
+                                    </div>
+                                    <button type="submit" class="btn btn-lime w-100 py-3 shadow-sm">
+                                        Enviar Información de Contacto
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- Información de contacto -->
+                        <div class="col-12 col-lg-5">
+                            <div class="card card-mf-dark rounded-4 p-4 p-md-5 shadow h-100 border-start border-lime border-4">
+                                <h4 class="h5 fw-bold text-lime mb-4">Más información</h4>
+                                <ul class="list-unstyled mb-4 d-flex flex-column gap-3 text-light text-opacity-75">
+                                    <li class="d-flex align-items-center gap-3">
+                                        <i class="bi bi-geo-alt-fill text-lime fs-5"></i>
+                                        <span>Escazú, San José, Costa Rica</span>
+                                    </li>
+                                    <li class="d-flex align-items-center gap-3">
+                                        <i class="bi bi-telephone-fill text-lime fs-5"></i>
+                                        <span>(506) $#@!-!@#$</span>
+                                    </li>
+                                    <li class="d-flex align-items-center gap-3">
+                                        <i class="bi bi-envelope-fill text-lime fs-5"></i>
+                                        <span>Ucreativa@ed.cr</span>
+                                    </li>
+                                </ul>
+                                <p class="text-light text-opacity-75 small lh-lg mb-4">
+                                    En Muflas Fernández cuidamos tu auto como si fuera nuestro. Ya sea para un mantenimiento rápido, reparación o una instalación a la medida, estamos para servirte. ¡Contáctanos ahora y dale a tu vehículo el mantenimiento experto que necesita!
+                                </p>
+                                <div class="mt-auto pt-3 border-top border-secondary border-opacity-25 text-muted small">
+                                    &copy; 2026 Marca
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- ================================================================
+             FOOTER
+             ================================================================ -->
+        <footer id="pie-pagina" class="mf-footer pt-5" aria-label="Pie de página">
+            <div class="container pb-4">
+                <div class="row g-4">
+                    <!-- Columna 1: Identidad de marca, descripción y redes sociales -->
+                    <div class="col-12 col-lg-4">
+                        <a class="mf-footer-marca" href="#banner">
+                            <img src="img/muflas-fernandez-logo-a.png" alt="Logo Muflas Fernandez" width="42" height="42" class="mf-logo-img">
+                            <span>Muflas Fernandez</span>
+                        </a>
+                        <p class="text-white-50 small mt-3 mb-0">
+                            Potencia, rendimiento y garantía en sistemas de escape para tu vehículo.
+                            Acompañamos cada proyecto con soluciones a la medida.
+                        </p>
+
+                        <h2 class="mf-footer-titulo mt-4">Síguenos</h2>
+                        <nav class="mf-footer-redes" aria-label="Redes Sociales">
+                            <a class="mf-red-btn" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
+                                <i class="bi bi-facebook" aria-hidden="true"></i>
+                                <span class="visually-hidden">Facebook</span>
+                            </a>
+                            <a class="mf-red-btn" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+                                <i class="bi bi-instagram" aria-hidden="true"></i>
+                                <span class="visually-hidden">Instagram</span>
+                            </a>
+                            <a class="mf-red-btn" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube">
+                                <i class="bi bi-youtube" aria-hidden="true"></i>
+                                <span class="visually-hidden">YouTube</span>
+                            </a>
+                            <a class="mf-red-btn" href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok">
+                                <i class="bi bi-tiktok" aria-hidden="true"></i>
+                                <span class="visually-hidden">TikTok</span>
+                            </a>
+                            <a class="mf-red-btn text-lime" href="https://wa.link/3djsip" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp">
+                                <i class="bi bi-whatsapp" aria-hidden="true"></i>
+                                <span class="visually-hidden">WhatsApp</span>
+                            </a>
+                        </nav>
+                    </div>
+
+                    <!-- Columna 2: Enlaces principales del sitio -->
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <h2 class="mf-footer-titulo">Explorar</h2>
+                        <ul class="mf-footer-lista">
+                            <li><a href="index.html" class="mf-footer-link">Inicio</a></li>
+                            <li><a href="lugares.html" class="mf-footer-link">Servicios</a></li>
+                            <!-- <li><a href="ubicaciones.html" class="mf-footer-link">Ubicaciones</a></li> -->
+                            <li><a href="actividades.html" class="mf-footer-link">Actividades</a></li>
+                            <li><a href="contacto.html" class="mf-footer-link">Contacto</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Columna 3: Acceso directo a cada diapositiva del carrusel -->
+                    <div class="col-6 col-md-4 col-lg-3">
+                        <h2 class="mf-footer-titulo">Servicios</h2>
+                        <ul class="mf-footer-lista">
+                            <li><a href="#servicios-carrusel" data-ir-slide="0" class="mf-footer-link">Revisión de escape</a></li>
+                            <li><a href="#servicios-carrusel" data-ir-slide="1" class="mf-footer-link">Reparación de sistema</a></li>
+                            <li><a href="#servicios-carrusel" data-ir-slide="2" class="mf-footer-link">Confección de escape</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Columna 4: Datos de contacto -->
+                    <div class="col-12 col-md-4 col-lg-3" id="contacto">
+                        <h2 class="mf-footer-titulo">Contacto</h2>
+                        <address class="small text-white-50 mb-2 fst-normal">
+                            <div class="mb-2"><i class="bi bi-geo-alt text-lime me-1" aria-hidden="true"></i> San José, Costa Rica</div>
+                            <div class="mb-2"><i class="bi bi-envelope text-lime me-1" aria-hidden="true"></i> <a href="mailto:info@muflasfernandez.com" class="mf-footer-link">info@muflasfernandez.com</a></div>
+                            <div><i class="bi bi-clock text-lime me-1" aria-hidden="true"></i> Lunes a viernes, 8:00 a. m. – 5:00 p. m.</div>
+                        </address>
+                        <!-- <p class="small text-white-50 fst-italic mb-0">Ajusta el correo y ubicación exacta del taller si lo requieres.</p> -->
+                    </div>
+                </div>
+
+                <!-- Fila inferior del cuerpo del footer: formulario de bol etín -->
+                <div class="mf-footer-boletin mt-5">
+                    <div class="row g-3 align-items-center">
+                        <div class="col-12 col-lg-6">
+                            <h2 class="h5 fw-bold text-lime mb-2">Suscríbete a nuestro boletín</h2>
+                            <p class="text-white-50 small mb-0">
+                                Recibe novedades, promociones y consejos para el cuidado de tu vehículo.
+                            </p>
+                        </div>
+                        <div class="col-12 col-lg-6">
+                            <form id="form-boletin" novalidate>
+                                <label for="correo-boletin" class="form-label small text-white-50">Correo electrónico</label>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <input class="form-control flex-grow-1 bg-dark text-white border-secondary" id="correo-boletin" name="correo" type="email" placeholder="nombre@ejemplo.com" autocomplete="email" required>
+                                    <button class="btn btn-lime fw-bold px-4" type="submit">Suscribirme</button>
+                                </div>
+                                <p class="small text-lime mt-2 mb-0" id="mensaje-boletin" role="status" aria-live="polite"></p>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Franja inferior: copyright y enlaces legales -->
+            <div class="mf-footer-inferior py-3">
+                <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3 small text-white-50">
+                    <span>
+                        Muflas Fernandez &copy; <span id="anio-actual">2026</span> - Todos los derechos reservados
+                    </span>
+                    <nav class="d-flex flex-wrap justify-content-center gap-3" aria-label="Enlaces legales">
+                        <a href="#privacidad" class="mf-footer-link">Políticas de Privacidad</a>
+                        <a href="#terminos" class="mf-footer-link">Términos de uso</a>
+                        <a href="#accesibilidad" class="mf-footer-link">Accesibilidad</a>
+                        <a href="#banner" class="text-lime text-decoration-none">Volver arriba ↑</a>
+                    </nav>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Bundle de JavaScript de Bootstrap 6 -->
+        <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js"></script>
+
+        <!-- Script principal: sincronización del carrusel, menú móvil, respaldo de imágenes y boletín -->
+        <script>
+            document.addEventListener("DOMContentLoaded", () => {
+                // 1. Información detallada vinculada a cada diapositiva (0 = Revisión, 1 = Reparación, 2 = Confección)
+                const serviciosData = [
+                    {
+                        titulo: "Revisión de Sistema de Escape",
+                        descripcion: "Evaluamos de forma integral el estado de tu mufla, silenciador, catalizador y tuberías. Detectamos fugas de gases, picaduras, desprendimientos internos y ruidos anormales para garantizar que tu vehículo funcione con total potencia, mantenga un sonido óptimo y cumpla con las normas de emisiones vehiculares.",
+                        factores: [
+                            "Inspección visual y estructural: Detección de fugas, corrosión o grietas en la tubería.",
+                            "Evaluación del catalizador y silenciador: Comprobación del flujo de gases y control de ruido.",
+                            "Revisión de soportes y empaques: Verificación de fijaciones para evitar vibraciones o golpes contra el chasis.",
+                            "Diagnóstico de emisiones: Asegurar que el sistema cumpla con los estándares para la revisión vehicular."
+                        ]
+                    },
+                    {
+                        titulo: "Reparación de Sistema de Escape",
+                        descripcion: "En Muflas Fernández nos encargamos de diagnosticar y corregir cualquier fallo en el flujo de gases de tu vehículo. Reparamos y soldamos tuberías picadas o con fugas, reemplazamos silenciadores dañados, flexibles y convertidores catalíticos desgastados. De esta forma, eliminamos ruidos molestos, reducimos las emisiones contaminantes y garantizamos que tu auto recupere su potencia original y cumpla con las pruebas de revisión vehicular.",
+                        factores: [
+                            "Localización de fugas o picaduras: Se realiza una inspección visual y auditiva para detectar fisuras, grietas o zonas corroídas en la tubería, uniones, empaques o silenciadores que provoquen fugas de gases y ruido excesivo.",
+                            "Nivel de emisiones contaminantes y catalizador: Se evalúa el estado del convertidor catalítico para verificar que los gases nocivos se estén transformando adecuadamente y así garantizar el cumplimiento de las normativas de revisión vehicular.",
+                            "Estado de soportes, flexibles y vibración: Se revisan las gomas, sujetadores y el tubo flexible del escape, los cuales absorben el movimiento del motor y evitan que la vibración fracture la tubería o golpee el chasis del auto.",
+                            "Flujo de gases y contrapresión: Se analiza que el sistema no presente obstrucciones internas (como un catalizador fundido o silenciador colapsado) que ahoguen el motor, reduzcan la potencia o aumenten el consumo de combustible."
+                        ]
+                    },
+                    {
+                        titulo: "Confección de Sistema de Escape",
+                        descripcion: "En Muflas Fernández diseñamos y fabricamos sistemas de escape a la medida (custom) y de alto rendimiento. Ya sea que busques mejorar el flujo de gases, potenciar el sonido deportivo de tu motor o adaptar tuberías especiales en acero inoxidable, nuestro equipo confecciona cada componente con precisión milimétrica para asegurar un acople perfecto y un desempeño superior en tu vehículo.",
+                        factores: [
+                            "Diámetro y grosor de la tubería: Se calcula el diámetro adecuado (en pulgadas) según la cilindrada y potencia del motor para garantizar un flujo de gases óptimo sin perder la compresión necesaria.",
+                            "Material y resistencia (Acero Inoxidable): Se selecciona el tipo de material adecuado —generalmente acero inoxidable de alta calidad— para asegurar durabilidad frente a altas temperaturas, corrosión y condiciones de la carretera.",
+                            "Diseño de curvas y trayectorias: Se trazan las rutas de la tubería evitando dobleces pronunciados o restricciones que frenen la salida de los gases, logrando una evacuación fluida y eficiente.",
+                            "Acústica y tipo de silenciador/resonador: Se consideran los gustos del cliente y los límites de ruido permitidos para elegir los componentes internos (cámaras, mallas o fibra) que ofrezcan el tono deportivo y elegante deseado sin generar zumbidos molestos en la cabina."
+                        ]
+                    }
+                ];
+
+                const detalleContenedor = document.getElementById("detalle-servicio-activo");
+                const carruselEl = document.getElementById("carruselServicios");
+
+                // Renderiza el bloque de información inferior según el índice activo
+                function renderizarServicio(index) {
+                    const item = serviciosData[index] || serviciosData[0];
+                    if (!detalleContenedor) return;
+
+                    const listaHtml = item.factores
+                        .map((factor) => `
+                            <li class="d-flex align-items-start gap-2">
+                                <i class="bi bi-check-circle-fill text-lime mt-1" aria-hidden="true"></i>
+                                <span>${factor}</span>
+                            </li>
+                        `)
+                        .join("");
+
+                    detalleContenedor.innerHTML = `
+                        <div class="d-flex flex-column justify-content-between h-100">
+                            <div>
+                                <h2 class="h3 fw-bold text-lime mb-3">${item.titulo}</h2>
+                                <p class="text-light text-opacity-75 lh-lg mb-4">${item.descripcion}</p>
+                                <h3 class="h5 fw-bold text-lime mb-3">Tomamos en cuenta varios factores:</h3>
+                                <ul class="list-unstyled d-flex flex-column gap-2 text-light text-opacity-75 mb-4">
+                                    ${listaHtml}
+                                </ul>
+                            </div>
+                            <div>
+                                <a href="contacto.html" class="btn-card btn btn-lime fw-bold px-4 py-2 shadow-sm">Contactar</a>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                renderizarServicio(0);
+
+                // Sincroniza el panel inferior cada vez que cambia el carrusel
+                if (carruselEl) {
+                    carruselEl.addEventListener("slide.bs.carousel", (event) => {
+                        if (typeof event.to === "number") {
+                            renderizarServicio(event.to);
+                        }
+                    });
+
+                    carruselEl.addEventListener("slid.bs.carousel", () => {
+                        const items = Array.from(carruselEl.querySelectorAll(".carousel-item"));
+                        const activeIndex = items.findIndex((el) => el.classList.contains("active"));
+                        if (activeIndex !== -1) {
+                            renderizarServicio(activeIndex);
+                        }
+                    });
+                }
+
+                // 2. Menú hamburguesa ☰ para móvil / iPhone
+                const botonMenu = document.getElementById("botonMenu");
+                const menuMovil = document.getElementById("menuMovil");
+
+                if (botonMenu && menuMovil) {
+                    botonMenu.addEventListener("click", (event) => {
+                        event.stopPropagation();
+                        const estaAbierto = menuMovil.classList.toggle("is-open");
+                        botonMenu.setAttribute("aria-expanded", String(estaAbierto));
+                        botonMenu.setAttribute("aria-label", estaAbierto ? "Cerrar menú" : "Abrir menú");
+                    });
+
+                    menuMovil.querySelectorAll("a").forEach((enlace) => {
+                        enlace.addEventListener("click", () => {
+                            menuMovil.classList.remove("is-open");
+                            botonMenu.setAttribute("aria-expanded", "false");
+                        });
+                    });
+                }
+
+                // Enlaces que llevan a una diapositiva específica del carrusel
+                document.querySelectorAll("[data-ir-slide]").forEach((enlace) => {
+                    enlace.addEventListener("click", () => {
+                        const idx = Number(enlace.getAttribute("data-ir-slide"));
+                        renderizarServicio(idx);
+                        if (carruselEl && window.bootstrap?.Carousel) {
+                            window.bootstrap.Carousel.getOrCreateInstance(carruselEl).to(idx);
+                        }
+                    });
+                });
+
+                // Cierra el <details> de escritorio al hacer clic fuera
+                document.addEventListener("click", (event) => {
+                    const submenu = document.querySelector(".mf-submenu");
+                    if (submenu && submenu.hasAttribute("open") && !submenu.contains(event.target)) {
+                        submenu.removeAttribute("open");
+                    }
+                });
+
+                // 3. Respaldo visual si alguna imagen no carga
+                document.querySelectorAll("img[data-mostrar-alternativa]").forEach((img) => {
+                    const aviso = img.parentElement?.querySelector(".mf-sin-imagen");
+                    const mostrarAviso = () => {
+                        img.classList.add("d-none");
+                        if (aviso) aviso.hidden = false;
+                    };
+                    img.addEventListener("error", mostrarAviso);
+                    if (img.complete && img.naturalWidth === 0) {
+                        mostrarAviso();
+                    }
+                });
+
+                // 4. Actualización automática del año en el footer
+                const anioActual = document.getElementById("anio-actual");
+                if (anioActual) {
+                    anioActual.textContent = String(new Date().getFullYear());
+                }
+
+                // 5. Validación y mensaje de confirmación del boletín informativo
+                const formBoletin = document.getElementById("form-boletin");
+                const correoBoletin = document.getElementById("correo-boletin");
+                const mensajeBoletin = document.getElementById("mensaje-boletin");
+
+                if (formBoletin && correoBoletin && mensajeBoletin) {
+                    formBoletin.addEventListener("submit", (event) => {
+                        event.preventDefault();
+                        const valor = correoBoletin.value.trim();
+                        if (!valor || !correoBoletin.checkValidity()) {
+                            mensajeBoletin.textContent = "Por favor ingresa un correo electrónico válido.";
+                            return;
+                        }
+                        mensajeBoletin.textContent = `¡Listo! Registramos ${valor} para recibir novedades.`;
+                        formBoletin.reset();
+                    });
+                }
+            });
+        </script>
+    </body>
+</html>

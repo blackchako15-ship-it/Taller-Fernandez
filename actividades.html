@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="author" content="Steve Isaac Araya Lobo">
+        <meta name="owner" content="Muflas Fernandez">
+        <meta name="description" content="Álbum de trabajos del taller Muflas Fernandez.">
+        <link rel="shortcut icon" href="img/muflas-fernandez-logo-a.ico" type="image/x-icon">
+
+        <!-- Bootstrap 6 CSS -->
+        <link rel="stylesheet" href="css/bootstrap.min.css">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+        <link rel="stylesheet" href="css/estilo.css">
+
+        <title>Álbum - Muflas Fernandez</title>
+
+        <style>
+            :root {
+                --mf-lime: #9ee024;
+                --mf-lime-hover: #8ac71b;
+                --mf-gray-bg: #8e9091;
+                --mf-dark-card: #1e2022;
+            }
+
+            body {
+                background-color: var(--mf-gray-bg);
+                color: #f8f9fa;
+                padding-top: 76px;
+            }
+
+            .text-lime { color: var(--mf-lime) !important; }
+            .bg-lime { background-color: var(--mf-lime) !important; color: #111 !important; }
+            .border-lime { border-color: var(--mf-lime) !important; }
+
+            .btn-lime {
+                background-color: var(--mf-lime);
+                color: #141414;
+                font-weight: 700;
+                border: none;
+                transition: all 0.2s ease;
+            }
+            .btn-lime:hover {
+                background-color: var(--mf-lime-hover);
+                color: #000;
+                transform: translateY(-2px);
+            }
+
+            .card-mf-dark {
+                background-color: var(--mf-dark-card);
+                color: #e9ecef;
+                border: 1px solid rgba(255, 255, 255, 0.08);
+                transition: transform 0.25s ease, box-shadow 0.25s ease;
+            }
+            .card-mf-dark:hover {
+                transform: translateY(-6px);
+                box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.35) !important;
+            }
+
+            .album-media {
+                height: 220px;
+                width: 100%;
+            }
+
+            .album-imagen {
+                width: 100%;
+                height: 220px;
+                object-fit: cover;
+                display: block;
+            }
+
+            /* Evita que d-flex de Bootstrap anule el atributo hidden en el modal */
+            #album-modal[hidden] {
+                display: none !important;
+            }
+        </style>
+    </head>
+    <body>
+
+        <!-- ================================================================
+             HEADER FIJO: Marca + Menú Escritorio + Menú Móvil (☰)
+             ================================================================ -->
+        <header class="mf-header barra-principal">
+            <div class="container mf-barra-interior barra-interior">
+                <a class="mf-marca marca" href="index.html">
+                    <img src="img/muflas-fernandez-logo-a.png" alt="Logo Muflas Fernandez" width="42" height="42" class="mf-logo-img">
+                    <span>Muflas Fernandez</span>
+                </a>
+
+                <nav class="mf-enlaces-escritorio enlaces-escritorio" aria-label="Menú de escritorio">
+                    <a href="index.html">Inicio</a>
+                    <a href="lugares.html">Servicios</a>
+                    <a href="actividades.html">Actividades</a>
+
+                    <details class="mf-submenu submenu">
+                        <summary>Más ▾</summary>
+                        <div class="mf-submenu-contenido submenu-contenido">
+                            <a href="lugares.html#revision">Revisión de escape</a>
+                            <a href="lugares.html#reparacion">Reparación</a>
+                            <a href="lugares.html#confeccion">Confección custom</a>
+                        </div>
+                    </details>
+
+                    <a class="mf-cta" href="contacto.html">
+                        <i class="bi bi-whatsapp me-1" aria-hidden="true"></i> Contacto
+                    </a>
+                </nav>
+
+                <button
+                    class="mf-boton-hamburguesa boton-hamburguesa"
+                    type="button"
+                    id="botonMenu"
+                    aria-label="Abrir menú"
+                    aria-controls="menuMovil"
+                    aria-expanded="false">
+                    ☰
+                </button>
+            </div>
+
+            <nav class="container mf-menu-movil menu-movil" id="menuMovil" aria-label="Menú móvil">
+                <a href="index.html">Inicio</a>
+                <a href="lugares.html">Servicios</a>
+                <a href="actividades.html">Actividades</a>
+
+                <details class="mf-submenu-movil">
+                    <summary>Más ▾</summary>
+                    <div class="mf-submenu-movil-lista">
+                        <a href="lugares.html#revision">Revisión de escape</a>
+                        <a href="lugares.html#reparacion">Reparación</a>
+                        <a href="lugares.html#confeccion">Confección custom</a>
+                    </div>
+                </details>
+
+                <a class="mf-cta mf-cta-movil" href="contacto.html">
+                    <i class="bi bi-whatsapp me-1" aria-hidden="true"></i> Contacto
+                </a>
+            </nav>
+        </header>
+
+        <main id="inicio">
+            <!-- Álbum de 4 fotos al estilo Muflas Fernandez -->
+            <section class="py-5" id="album" aria-label="Álbum de fotografías">
+                <div class="container py-3">
+                    <div class="text-center mb-5">
+                        <span class="text-uppercase text-white fw-bold small">Galería del Taller</span>
+                        <h1 class="fw-bold display-5 text-lime mt-1">Álbum de Trabajos</h1>
+                        <div class="mx-auto bg-lime rounded-pill mt-2 mb-3" style="width: 60px; height: 4px;"></div>
+                        <p class="lead text-light text-opacity-75 mx-auto" style="max-width: 680px;">
+                            Colección de cuatro tarjetas con vista previa y edición rápida de descripción.
+                        </p>
+                    </div>
+
+                    <div class="row g-4" id="album-grid">
+                        <!-- TARJETA 1 -->
+                        <div class="col-12 md:col-6">
+                            <article class="card card-mf-dark h-100 rounded-4 overflow-hidden shadow album-tarjeta" data-card="1">
+                                <img src="img/auto-repairman-examining-undercarriage-car-workshop.jpg" alt="Fotografía 1" class="album-imagen" loading="lazy">
+
+                                <div class="card-body p-4 d-flex flex-column justify-content-between">
+                                    <p class="card-text text-light text-opacity-75 small lh-lg mb-4">
+                                        Card 1. Esta es una tarjeta más ancha con texto complementario debajo como introducción natural a contenido adicional. Este contenido es un poco más largo.
+                                    </p>
+                                    <div class="d-flex justify-content-between align-items-center gap-2 pt-3 border-top border-secondary border-opacity-25">
+                                        <div class="d-flex gap-2">
+                                            <button type="button" class="btn btn-sm btn-lime" data-accion="ver">Ver</button>
+                                            <button type="button" class="btn btn-sm btn-outline-light" data-accion="editar">Editar</button>
+                                        </div>
+                                        <small class="text-lime fw-semibold text-nowrap">9 min</small>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+
+                        <!-- TARJETA 2 -->
+                        <div class="col-12 md:col-6">
+                            <article class="card card-mf-dark h-100 rounded-4 overflow-hidden shadow album-tarjeta" data-card="2">
+                                <img src="img/Catalizador y 2 muflas.jpg" alt="Fotografía 2" class="album-imagen" loading="lazy">
+
+                                <div class="card-body p-4 d-flex flex-column justify-content-between">
+                                    <p class="card-text text-light text-opacity-75 small lh-lg mb-4">
+                                        Card 2. Esta es una tarjeta más ancha con texto complementario debajo como introducción natural a contenido adicional. Este contenido es un poco más largo.
+                                    </p>
+                                    <div class="d-flex justify-content-between align-items-center gap-2 pt-3 border-top border-secondary border-opacity-25">
+                                        <div class="d-flex gap-2">
+                                            <button type="button" class="btn btn-sm btn-lime" data-accion="ver">Ver</button>
+                                            <button type="button" class="btn btn-sm btn-outline-light" data-accion="editar">Editar</button>
+                                        </div>
+                                        <small class="text-lime fw-semibold text-nowrap">9 min</small>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+
+                        <!-- TARJETA 3 -->
+                        <div class="col-12 md:col-6">
+                            <article class="card card-mf-dark h-100 rounded-4 overflow-hidden shadow album-tarjeta" data-card="3">
+                                <img src="img/confección de sistema de escape.png" alt="Fotografía 3" class="album-imagen" loading="lazy">
+
+                                <div class="card-body p-4 d-flex flex-column justify-content-between">
+                                    <p class="card-text text-light text-opacity-75 small lh-lg mb-4">
+                                        Card 3. Esta es una tarjeta más ancha con texto complementario debajo como introducción natural a contenido adicional. Este contenido es un poco más largo.
+                                    </p>
+                                    <div class="d-flex justify-content-between align-items-center gap-2 pt-3 border-top border-secondary border-opacity-25">
+                                        <div class="d-flex gap-2">
+                                            <button type="button" class="btn btn-sm btn-lime" data-accion="ver">Ver</button>
+                                            <button type="button" class="btn btn-sm btn-outline-light" data-accion="editar">Editar</button>
+                                        </div>
+                                        <small class="text-lime fw-semibold text-nowrap">9 min</small>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+
+                        <!-- TARJETA 4 -->
+                        <div class="col-12 md:col-6">
+                            <article class="card card-mf-dark h-100 rounded-4 overflow-hidden shadow album-tarjeta" data-card="4">
+                                <img src="img/magnific__mantenimiento-del-sistema-de-escape-con-mufla-afue__98159.png" alt="Fotografía 4" class="album-imagen" loading="lazy">
+
+                                <div class="card-body p-4 d-flex flex-column justify-content-between">
+                                    <p class="card-text text-light text-opacity-75 small lh-lg mb-4">
+                                        Card 4. Esta es una tarjeta más ancha con texto complementario debajo como introducción natural a contenido adicional. Este contenido es un poco más largo.
+                                    </p>
+                                    <div class="d-flex justify-content-between align-items-center gap-2 pt-3 border-top border-secondary border-opacity-25">
+                                        <div class="d-flex gap-2">
+                                            <button type="button" class="btn btn-sm btn-lime" data-accion="ver">Ver</button>
+                                            <button type="button" class="btn btn-sm btn-outline-light" data-accion="editar">Editar</button>
+                                        </div>
+                                        <small class="text-lime fw-semibold text-nowrap">9 min</small>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- ================================================================
+             FOOTER
+             ================================================================ -->
+        <footer id="pie-pagina" class="mf-footer pt-5" aria-label="Pie de página">
+            <div class="container pb-4">
+                <div class="row g-4">
+                    <div class="col-12 col-lg-4">
+                        <a class="mf-footer-marca" href="#inicio">
+                            <img src="img/muflas-fernandez-logo-a.png" alt="Logo Muflas Fernandez" width="42" height="42" class="mf-logo-img">
+                            <span>Muflas Fernandez</span>
+                        </a>
+                        <p class="text-white-50 small mt-3 mb-0">
+                            Potencia, rendimiento y garantía en sistemas de escape para tu vehículo.
+                        </p>
+
+                        <h2 class="mf-footer-titulo mt-4">Síguenos</h2>
+                        <nav class="mf-footer-redes" aria-label="Redes Sociales">
+                            <a class="mf-red-btn" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
+                                <i class="bi bi-facebook" aria-hidden="true"></i>
+                                <span class="visually-hidden">Facebook</span>
+                            </a>
+                            <a class="mf-red-btn" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+                                <i class="bi bi-instagram" aria-hidden="true"></i>
+                                <span class="visually-hidden">Instagram</span>
+                            </a>
+                            <a class="mf-red-btn" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube">
+                                <i class="bi bi-youtube" aria-hidden="true"></i>
+                                <span class="visually-hidden">YouTube</span>
+                            </a>
+                            <a class="mf-red-btn" href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok">
+                                <i class="bi bi-tiktok" aria-hidden="true"></i>
+                                <span class="visually-hidden">TikTok</span>
+                            </a>
+                            <a class="mf-red-btn text-lime" href="https://wa.link/3djsip" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp">
+                                <i class="bi bi-whatsapp" aria-hidden="true"></i>
+                                <span class="visually-hidden">WhatsApp</span>
+                            </a>
+                        </nav>
+                    </div>
+
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <h2 class="mf-footer-titulo">Explorar</h2>
+                        <ul class="mf-footer-lista">
+                            <li><a href="index.html" class="mf-footer-link">Inicio</a></li>
+                            <li><a href="lugares.html" class="mf-footer-link">Servicios</a></li>
+                            <li><a href="actividades.html" class="mf-footer-link">Actividades</a></li>
+                            <li><a href="contacto.html" class="mf-footer-link">Contacto</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="col-6 col-md-4 col-lg-3">
+                        <h2 class="mf-footer-titulo">Servicios</h2>
+                        <ul class="mf-footer-lista">
+                            <li><a href="lugares.html#revision" class="mf-footer-link">Revisión de escape</a></li>
+                            <li><a href="lugares.html#reparacion" class="mf-footer-link">Reparación de sistema</a></li>
+                            <li><a href="lugares.html#confeccion" class="mf-footer-link">Confección de escape</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="col-12 col-md-4 col-lg-3" id="contacto">
+                        <h2 class="mf-footer-titulo">Contacto</h2>
+                        <address class="small text-white-50 mb-2 fst-normal">
+                            <div class="mb-2"><i class="bi bi-geo-alt text-lime me-1" aria-hidden="true"></i> San José, Costa Rica</div>
+                            <div class="mb-2"><i class="bi bi-envelope text-lime me-1" aria-hidden="true"></i> <a href="mailto:info@muflasfernandez.com" class="mf-footer-link">info@muflasfernandez.com</a></div>
+                            <div><i class="bi bi-clock text-lime me-1" aria-hidden="true"></i> Lunes a viernes, 8:00 a. m. – 5:00 p. m.</div>
+                        </address>
+                    </div>
+                </div>
+
+                <div class="mf-footer-boletin mt-5">
+                    <div class="row g-3 align-items-center">
+                        <div class="col-12 col-lg-6">
+                            <h2 class="h5 fw-bold text-lime mb-2">Suscríbete a nuestro boletín</h2>
+                            <p class="text-white-50 small mb-0">
+                                Recibe novedades, promociones y consejos para el cuidado de tu vehículo.
+                            </p>
+                        </div>
+                        <div class="col-12 col-lg-6">
+                            <form id="form-boletin" novalidate>
+                                <label for="correo-boletin" class="form-label small text-white-50">Correo electrónico</label>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <input class="form-control flex-grow-1 bg-dark text-white border-secondary" id="correo-boletin" name="correo" type="email" placeholder="nombre@ejemplo.com" autocomplete="email" required>
+                                    <button class="btn btn-lime fw-bold px-4" type="submit">Suscribirme</button>
+                                </div>
+                                <p class="small text-lime mt-2 mb-0" id="mensaje-boletin" role="status" aria-live="polite"></p>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mf-footer-inferior py-3">
+                <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3 small text-white-50">
+                    <span>
+                        Muflas Fernandez &copy; <span id="anio-actual">2026</span> - Todos los derechos reservados
+                    </span>
+                    <nav class="d-flex flex-wrap justify-content-center gap-3" aria-label="Enlaces legales">
+                        <a href="#privacidad" class="mf-footer-link">Políticas de Privacidad</a>
+                        <a href="#terminos" class="mf-footer-link">Términos de uso</a>
+                        <a href="#accesibilidad" class="mf-footer-link">Accesibilidad</a>
+                        <a href="#inicio" class="text-lime text-decoration-none">Volver arriba ↑</a>
+                    </nav>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Modal de Detalle / Edición -->
+        <div class="album-modal position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center p-3" id="album-modal" hidden style="background-color: rgba(0, 0, 0, 0.82); backdrop-filter: blur(6px); z-index: 1060;">
+            <div class="card card-mf-dark rounded-4 shadow-lg p-4 w-100 border border-lime border-opacity-50" role="dialog" aria-modal="true" aria-labelledby="modal-titulo" style="max-width: 540px;">
+                <div class="d-flex justify-content-between align-items-center pb-3 mb-3 border-bottom border-secondary border-opacity-25">
+                    <h2 class="h4 fw-bold text-lime mb-0" id="modal-titulo">Detalle</h2>
+                    <button class="btn btn-sm btn-outline-light rounded-circle" id="cerrar-modal" type="button" aria-label="Cerrar">×</button>
+                </div>
+                <img id="modal-imagen" src="" alt="" class="img-fluid rounded-3 mb-3 object-fit-cover w-100" style="max-height: 250px;" hidden>
+                <p id="modal-descripcion" class="text-light text-opacity-75 lh-lg mb-3"></p>
+                <form id="form-editar" hidden>
+                    <label for="texto-editar" class="form-label small text-lime fw-bold">Descripción de la tarjeta</label>
+                    <textarea id="texto-editar" class="form-control bg-dark text-white border-secondary" rows="4" required></textarea>
+                    <button type="submit" class="btn btn-lime fw-bold mt-3">Guardar cambios</button>
+                </form>
+            </div>
+        </div>
+
+        <script src="js/bootstrap.bundle.min.js"></script>
+        <script>
+            document.addEventListener("DOMContentLoaded", () => {
+                const anioEl = document.getElementById("anio-actual");
+                if (anioEl) anioEl.textContent = String(new Date().getFullYear());
+
+                const botonMenu = document.getElementById("botonMenu");
+                const menuMovil = document.getElementById("menuMovil");
+                if (botonMenu && menuMovil) {
+                    botonMenu.addEventListener("click", () => {
+                        const abierto = menuMovil.classList.toggle("is-open");
+                        botonMenu.setAttribute("aria-expanded", String(abierto));
+                    });
+                }
+
+                const albumGrid = document.getElementById("album-grid");
+                const albumModal = document.getElementById("album-modal");
+                const modalTitulo = document.getElementById("modal-titulo");
+                const modalImagen = document.getElementById("modal-imagen");
+                const modalDescripcion = document.getElementById("modal-descripcion");
+                const formEditar = document.getElementById("form-editar");
+                const textoEditar = document.getElementById("texto-editar");
+                const cerrarModalBtn = document.getElementById("cerrar-modal");
+                let tarjetaActiva = null;
+
+                function abrirModal() {
+                    if (!albumModal) return;
+                    albumModal.hidden = false;
+                    albumModal.classList.add("d-flex");
+                }
+
+                function cerrarModal() {
+                    if (!albumModal) return;
+                    albumModal.hidden = true;
+                    albumModal.classList.remove("d-flex");
+                    tarjetaActiva = null;
+                }
+
+                if (albumGrid && albumModal) {
+                    albumGrid.addEventListener("click", (event) => {
+                        const boton = event.target.closest("button[data-accion]");
+                        if (!boton) return;
+
+                        const tarjeta = boton.closest(".album-tarjeta");
+                        if (!tarjeta) return;
+
+                        tarjetaActiva = tarjeta;
+                        const numero = tarjeta.dataset.card || "";
+                        const textoEl = tarjeta.querySelector(".card-text");
+                        const imgEl = tarjeta.querySelector(".album-imagen");
+                        const accion = boton.dataset.accion;
+
+                        if (accion === "ver") {
+                            modalTitulo.textContent = `Tarjeta ${numero}`;
+                            modalDescripcion.textContent = textoEl ? textoEl.textContent.trim() : "";
+                            modalDescripcion.hidden = false;
+                            formEditar.hidden = true;
+
+                            if (imgEl && imgEl.getAttribute("src")) {
+                                modalImagen.src = imgEl.getAttribute("src");
+                                modalImagen.alt = imgEl.alt || `Tarjeta ${numero}`;
+                                modalImagen.hidden = false;
+                            } else {
+                                modalImagen.hidden = true;
+                            }
+                            abrirModal();
+                        }
+
+                        if (accion === "editar") {
+                            modalTitulo.textContent = `Editar Tarjeta ${numero}`;
+                            modalDescripcion.hidden = true;
+                            modalImagen.hidden = true;
+                            formEditar.hidden = false;
+                            textoEditar.value = textoEl ? textoEl.textContent.trim() : "";
+                            abrirModal();
+                        }
+                    });
+                }
+
+                if (formEditar) {
+                    formEditar.addEventListener("submit", (event) => {
+                        event.preventDefault();
+                        if (tarjetaActiva) {
+                            const textoEl = tarjetaActiva.querySelector(".card-text");
+                            if (textoEl) textoEl.textContent = textoEditar.value.trim();
+                        }
+                        cerrarModal();
+                    });
+                }
+
+                if (cerrarModalBtn) cerrarModalBtn.addEventListener("click", cerrarModal);
+                if (albumModal) {
+                    albumModal.addEventListener("click", (event) => {
+                        if (event.target === albumModal) cerrarModal();
+                    });
+                }
+
+                const formBoletin = document.getElementById("form-boletin");
+                const correoBoletin = document.getElementById("correo-boletin");
+                const mensajeBoletin = document.getElementById("mensaje-boletin");
+                if (formBoletin && correoBoletin && mensajeBoletin) {
+                    formBoletin.addEventListener("submit", (event) => {
+                        event.preventDefault();
+                        const valor = correoBoletin.value.trim();
+                        if (!valor || !correoBoletin.checkValidity()) {
+                            mensajeBoletin.textContent = "Por favor ingresa un correo electrónico válido.";
+                            return;
+                        }
+                        mensajeBoletin.textContent = `¡Listo! Registramos ${valor}.`;
+                        formBoletin.reset();
+                    });
+                }
+            });
+        </script>
+    </body>
+</html>
